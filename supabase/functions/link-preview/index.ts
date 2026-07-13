@@ -13,6 +13,27 @@ const CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+async function hasAuthenticatedUser(req: Request): Promise<boolean> {
+  const authorization = req.headers.get("authorization");
+  const baseUrl = Deno.env.get("SUPABASE_URL");
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  if (!authorization?.toLowerCase().startsWith("bearer ") || !baseUrl || !anonKey) return false;
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const res = await fetch(`${baseUrl}/auth/v1/user`, {
+      signal: ctrl.signal,
+      headers: { Authorization: authorization, apikey: anonKey },
+    });
+    return res.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function pick(html: string, patterns: RegExp[]): string | null {
   for (const re of patterns) {
     const m = html.match(re);
@@ -83,6 +104,18 @@ async function assertPublicUrl(raw: string): Promise<URL> {
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Método não permitido" }), {
+      status: 405,
+      headers: { ...CORS, "Content-Type": "application/json" },
+    });
+  }
+  if (!await hasAuthenticatedUser(req)) {
+    return new Response(JSON.stringify({ error: "Autenticação necessária" }), {
+      status: 401,
+      headers: { ...CORS, "Content-Type": "application/json" },
+    });
+  }
   try {
     const { url } = await req.json();
     let target = await assertPublicUrl(url);

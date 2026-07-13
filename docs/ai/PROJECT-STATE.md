@@ -1,6 +1,6 @@
 # Estado implementado do ColabMB
 
-Verificado em 2026-07-13 contra código e migrations locais. Este arquivo descreve
+Verificado em 2026-07-13 contra código, histórico e schema remoto. Este arquivo descreve
 realidade, não requisitos. Atualize quando uma funcionalidade mudar materialmente.
 Estado remoto deve ser confirmado quando a tarefa depender dele.
 
@@ -19,26 +19,27 @@ Estado remoto deve ser confirmado quando a tarefa depender dele.
 | Anotações/destaques avançados | parcial | tabelas existem; experiência completa da especificação não está comprovada |
 | Reações | implementado/limitado | UI usa conjunto reduzido; enum mantém tipos históricos |
 | Versões de trabalho | implementado básico | criar, editar, comparar e solicitar integração |
-| Busca | implementado/ampliado localmente | FTS ranqueado, anexos, tipo, projeto, período e ordenação; M19 remota pendente |
+| Busca | implementado/ampliado | FTS ranqueado, anexos, tipo, projeto, período e ordenação; M19 aplicada |
 | Notificações | parcial | central e Realtime no app; e-mail/digest não implementados |
 | Calendário | implementado | mês/semana e tarefas/prazos |
 | Mensagens privadas | implementado | conversas, leitura, Realtime e bloqueio bilateral |
-| Admin global | implementado/ampliado localmente | usuários, ban, Gmail, atividade, estatísticas e consulta privada auditada; M19 remota pendente |
+| Admin global | implementado/ampliado | usuários, ban, Gmail, atividade, estatísticas e consulta privada auditada |
 | Bloqueio entre pessoas | implementado | conteúdo social/DMs ocultos; projetos continuam visíveis |
 | Anexos por links | implementado | pastas, drag/drop, preview, soft delete e restauração admin |
 | Upload de anexos documentais | parcial/planejado | modelo antigo existe; fluxo atual destacado é por links |
-| Termos e aceite | em andamento | frontend/M18 endurecidos e testes focais locais; aplicação remota ainda bloqueada |
-| Testes automatizados/CI | parcial | pgTAP focal de RLS/Termos criado; Docker local indisponível e sem CI |
+| Termos e aceite | implementado | M18 aplicada, versão `2026-07-13`; primeiro aceite, versão antiga e reaceite testados no remoto |
+| Testes automatizados/CI | parcial | SQL focal de Termos, RLS e admin passa no remoto; Docker local indisponível e sem CI |
 | E-mail, jobs e filas gerais | planejado | não há infraestrutura geral implantada |
 
 ## Estado remoto conhecido
 
 - Repositório Git principal: `https://github.com/GutoOk/ColabMB`, branch `main`.
 - Projeto esperado: `cyemkwhlcnrewxebxxus`.
-- M15–M17 foram aplicadas e verificadas em 2026-07-12.
-- M18 não constava no histórico remoto na última verificação registrada.
-- M19 existe apenas localmente; a CLI desta sessão está autenticada em outra conta.
-- Não inferir estado atual além disso; consulte somente se necessário e permitido.
+- Histórico M1–M17 reconciliado e M18/M19 + correções aplicadas em 2026-07-13.
+- Edge Function `link-preview` ativa na versão 2, com JWT e usuário autenticado.
+- Advisors: zero avisos de performance; grants privilegiados auditados. Proteção
+  contra senhas vazadas segue desativada e depende de plano Pro ou superior.
+- Não inferir mudanças posteriores; consulte somente se necessário e permitido.
 
 ## Como manter
 

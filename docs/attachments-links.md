@@ -48,11 +48,13 @@ apenas links (os arquivos ficam na origem). Não confundir com `document_attachm
 - `link_folders (id, project_id, parent_id, name, position, created_by, created_at, deleted_at, deleted_by)`
 - `project_links (id, project_id, folder_id, url, kind, title, description, preview jsonb, thumbnail_url, position, created_by, created_at, updated_at, deleted_at, deleted_by)`
 
-## Edge Function `link-preview` (opcional)
+## Edge Function `link-preview`
 
 - Código em `supabase/functions/link-preview/index.ts`. Recebe `{ url }`, devolve
   `{ title, description, image }` (Open Graph), com timeout de 6 s e bloqueio de
   hosts privados (anti-SSRF). Erros retornam `{ error }` com status 200 e o cliente
   cai no fallback local — ou seja, **o sistema funciona sem ela**, só com miniaturas
   mais simples.
-- Publicar: `npx supabase functions deploy link-preview --project-ref cyemkwhlcnrewxebxxus`.
+- Estado remoto verificado em 2026-07-13: versão 2 ativa, `verify_jwt=true` e validação
+  adicional de usuário real; chave pública `anon` sozinha recebe 401.
+- Republicar: `npx supabase functions deploy link-preview --project-ref cyemkwhlcnrewxebxxus --use-api`.

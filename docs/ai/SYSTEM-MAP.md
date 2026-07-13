@@ -34,12 +34,12 @@ Edge Functions são pontuais. Não há backend Node intermediário.
 | Comentários/sugestões/tarefas | `UnifiedPanel` | `chat.tsx`, `ReactionBar` | `comment_*`, `change_*`, `tasks` |
 | Conflitos | `ChangeSetPage` | `UnifiedPanel` | `merge_*`, `integrate_change_set` |
 | Versões de trabalho | `WorkspacePage` | `lib/api.ts` | `workspaces`, `workspace_members` |
-| Busca | `SearchPage` | `searchAll` | `search_all`; `search-and-references.md` |
+| Busca | `SearchPage` | `searchAll` | `search_all_v2`; `search-and-references.md` |
 | Notificações/calendário | páginas homônimas | `Layout` badge | `notifications`, `subscriptions`, `tasks` |
 | Mensagens/bloqueio | `MessagesPage` | `UserActions` | `direct_messages`, `user_blocks` |
 | Admin | `AdminPage` | `ProfilePage` | M15, funções `admin_*` |
 | Anexos por link | `AttachmentsTab` | `lib/links.ts` | M17, Edge Function `link-preview` |
-| Termos | `TermsPage`, `TermsGate` | `content/TermsContent` | M18; tarefa ativa correspondente |
+| Termos | `TermsPage`, `TermsGate` | `content/TermsContent` | M18 aplicada; aceite versionado |
 
 ## Rotas atuais
 

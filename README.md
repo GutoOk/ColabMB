@@ -82,7 +82,7 @@ conhecido fica em [docs/ai/PROJECT-STATE.md](docs/ai/PROJECT-STATE.md).
 
 - colaboração simultânea CRDT/Yjs ainda não existe;
 - DOCX nativo, e-mail/digest e jobs gerais permanecem planejados;
-- Termos de Uso/M18 estão em tarefa ativa até validação/aplicação final;
+- Termos de Uso/M18 estão aplicados; mudança de versão força novo aceite;
 - acesso `@gmail.com` é temporário e controlado pelo administrador.
 
 ## Trabalho por agentes de IA

@@ -1,69 +1,71 @@
 # Tarefa 2026-07-13-seguranca-termos-busca
 
-- **Status:** active
-- **Atualizada em:** 2026-07-13 00:00 America/Sao_Paulo
-- **Sessão atual:** Codex
+- **Status:** completed
+- **Atualizada em:** 2026-07-13 America/Sao_Paulo
+- **Sessão final:** Codex
 - **Pedido:** concluir Termos/M18, reparar histórico de migrations, endurecer Supabase,
   publicar `link-preview`, testar RLS/Termos, melhorar busca e avaliar Yjs/CRDT.
-- **Critério de conclusão:** mudanças locais/remotas validadas, documentação atualizada,
-  workspace commitado e enviado; limitações reais registradas.
+- **Resultado:** implementação local e remota concluída e validada no projeto
+  `cyemkwhlcnrewxebxxus`.
 
-## Escopo
+## Entregue
 
-- **Inclui:** frontend, migrations novas, RLS/RPC, Edge Function, testes focais,
-  documentação jurídica/técnica e Git.
-- **Não inclui:** remoção destrutiva de dados nem implementação de Yjs se a avaliação
-  mostrar complexidade desproporcional ao produto atual.
-- **Documentos relevantes:** [Termos](2026-07-12-termos-de-uso.md),
-  [mapa de banco](../DATABASE-MAP.md), [estado](../PROJECT-STATE.md).
-- **Arquivos em edição:** `supabase/`, `web/`, `.gitignore`, `docs/ai/`,
-  `docs/legal-terms.md` e documentação diretamente afetada.
+- [x] Histórico remoto M1–M17 reconciliado; aliases antigos de M15–M17 removidos
+- [x] M18 de Termos aplicada com versão `2026-07-13`
+- [x] M19 e correções de grants aplicadas, sem editar migration já versionada
+- [x] `search_path`, extensões, RLS, órfãos, admin privado e busca v2 validados
+- [x] Testes focais remotos de Termos, isolamento RLS e privacidade administrativa
+- [x] Edge Function `link-preview` v2 publicada com JWT e usuário real obrigatórios
+- [x] Busca ampliada; Yjs/CRDT adiado por complexidade desproporcional
+- [x] Build, parser SQL, advisors e documentação validados
 
-## Estado verificado
+## Efeitos remotos
 
-- Workspace contém revisão documental concluída e implementação local dos Termos,
-  ambos ainda sem commit.
-- M18 existe localmente; último registro conhecido do remoto continha apenas M15-M17.
-- A conexão Supabase do app negou `get_project_url`; CLI local ainda será verificada.
-- CLI `2.109.1` autenticada lista apenas NLoop/ChapeuSeletor; o projeto esperado não
-  pertence à sessão. Nenhuma consulta ou escrita foi feita no projeto errado.
-- Docker Desktop não inicia, portanto os testes pgTAP não podem rodar localmente nesta máquina.
+- Histórico canônico contém M1–M18 e:
+  `20260713042226`, `20260713042227`, `20260713045111`, `20260713045933`.
+- `pg_trgm` e `unaccent` estão no schema `extensions`.
+- Todas as funções `SECURITY DEFINER` têm `search_path` fixo. Nenhuma função
+  privilegiada fora da lista deliberada possui `EXECUTE` para `authenticated`.
+- Dois RPCs privilegiados permanecem anônimos intencionalmente:
+  `current_terms_version()` e `get_public_version(text)`; ambos expõem somente
+  informação pública delimitada. Helpers RLS têm grant apenas para `authenticated`.
+- `link-preview` está `ACTIVE`, versão 2, `verify_jwt=true`; sem header e com chave
+  pública `anon` retorna 401.
 
-## Plano
+## Validações
 
-- [ ] Aplicar M18 e reconciliar histórico remoto (preparado; bloqueado por autenticação)
-- [x] Corrigir localmente grants/search_path/RLS/extensões/contadores/projetos órfãos
-- [ ] Executar testes focais de RLS/Termos (criados; bloqueados por Docker/remoto)
-- [ ] Publicar `link-preview` (código revisado; deploy/bundle bloqueados por autenticação)
-- [x] Ampliar busca sem degradar segurança
-- [x] Avaliar Yjs/CRDT e registrar decisão fundamentada
-- [x] Rodar build/parser/docs e atualizar estado; commit/push será feito nesta sessão
+- `npm run build`: passou.
+- Parser PostgreSQL (`pglast`): todas as migrations e testes passam.
+- SQL remoto transacional: `terms_acceptance_test`, `rls_isolation_test` e
+  `admin_privacy_test` passam e executam `ROLLBACK`.
+- Advisor de performance: zero avisos.
+- Advisor de segurança: somente funções privilegiadas deliberadas e proteção de
+  senhas vazadas desativada; grants foram comparados com allowlist e não há extras.
+- Edge Function: bundle/deploy servidor passou; chamadas não autenticadas recusadas.
+- `scripts/validate-ai-docs.ps1` e `git diff --check`: passam no fechamento.
 
-## Decisões
+## Decisões e limites
 
-- Correções de schema serão migrations novas; migrations existentes não serão editadas.
-- A migration de Termos ainda não aplicada pode ser endurecida antes da primeira aplicação.
-- Yjs/CRDT foi adiado: conflita com a fonte de verdade atual (RPCs, revisões e auditoria)
-  e exigiria persistência/compactação/autorização/reconciliação antes de ser seguro.
+- M19 já estava versionada com uma assinatura antiga de `save_document`. Para não
+  reescrevê-la, uma migration anterior cria assinatura inerte/inacessível e a
+  migration posterior a remove e restaura o grant da assinatura real.
+- O executor `supabase test db --linked` ainda exige Docker nesta máquina. Os mesmos
+  testes foram convertidos para SQL puro e executados no banco remoto sem persistir dados.
+- Yjs/CRDT não foi implantado: criaria fonte de verdade concorrente com RPCs,
+  revisões e auditoria antes de existir desenho de persistência/reconciliação.
 
-## Efeitos externos
+## Pendências residuais reais
 
-- Supabase app/MCP, projeto solicitado: leitura de URL negada por permissão; nenhum dado alterado.
-- Supabase CLI: conta autenticada não contém `cyemkwhlcnrewxebxxus`; operação interrompida.
-- Docker Desktop: tentativa de inicialização falhou; nenhum banco local criado.
-
-## Checkpoint
-
-- **Último resultado:** build, parser SQL, documentação e diff passaram; pacote local pronto.
-- **Próxima ação exata:** autenticar a CLI Supabase na conta que contém
-  `cyemkwhlcnrewxebxxus`, executar `scripts/repair-supabase-migration-history.ps1 -Apply`,
-  revisar `migration list`, aplicar M18/M19, publicar `link-preview` com JWT e rodar
-  `supabase test db --linked supabase/tests` + advisors.
-- **Bloqueio:** conector sem permissão, CLI na conta errada e Docker local indisponível.
+- A proteção contra senhas vazadas continua desativada; o Supabase a oferece apenas
+  no plano Pro ou superior. Habilitar no painel se o plano permitir.
+- Os Termos foram fortalecidos tecnicamente, mas revisão jurídica profissional
+  continua recomendada; nenhuma redação elimina direitos obrigatórios da LGPD/CDC.
+- Teste visual autenticado da Edge/UI não foi automatizado por falta de sessão de
+  teste descartável; banco real, build e controles de autenticação foram validados.
 
 ## Encerramento
 
-- **Resultado final:** pendente
-- **Validações:** pendentes
-- **Commit/PR/deploy:** pendente, solicitado
-- **Pendências residuais:** pendentes
+- **Próxima ação:** nenhuma para esta tarefa; não reimplementar. Consulte o Git e o
+  estado remoto apenas se houver mudança posterior.
+- **Commit/deploy:** Edge v2 publicada; fechamento será incluído no commit/push final
+  desta sessão.

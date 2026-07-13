@@ -1,6 +1,6 @@
 # Mapa do banco e migrations
 
-Resumo do schema local para evitar reler 19 migrations. O SQL versionado continua
+Resumo do schema para evitar reler todas as migrations. O SQL versionado continua
 sendo a autoridade física; funções redefinidas usam a versão da migration mais nova.
 
 ## Migrations por evolução
@@ -16,8 +16,11 @@ sendo a autoridade física; funções redefinidas usam a versão da migration ma
 | M15 `20260712100000` | admin global e Gmail temporário |
 | M16 `20260712100001` | bloqueio bilateral entre usuários |
 | M17 `20260712100002` | anexos por links e pastas |
-| M18 `20260712110000` | termos e aceite; local, remoto pendente na última verificação |
-| M19 `20260713042227` | menor privilégio, search_path, extensões, RLS, órfãos, admin privado e busca v2; local |
+| M18 `20260712110000` | termos e aceite versionado; aplicada |
+| `20260713042226` | compatibilidade inerte para aplicar M19 sem reescrever migration versionada |
+| M19 `20260713042227` | menor privilégio, search_path, extensões, RLS, órfãos, admin privado e busca v2 |
+| `20260713045111` | remove compatibilidade e restaura assinatura real de `save_document` |
+| `20260713045933` | grants mínimos dos helpers chamados pelas policies RLS |
 
 ## Tabelas reais agrupadas
 
