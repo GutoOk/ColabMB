@@ -1,6 +1,8 @@
 # Editor e Versionamento — ColabMB
 
-> Define como o sistema registra, agrupa, compara, publica e restaura mudanças. Modelo: **texto atual + operações de mudança + snapshots imutáveis + versões publicadas**. Nunca uma cópia inteira do documento a cada tecla.
+> **Tipo:** desenho normativo de versionamento. Consulte
+> [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md) antes de assumir que uma granularidade ou
+> fluxo avançado está implementado.
 
 ## 1. Camadas de versionamento
 

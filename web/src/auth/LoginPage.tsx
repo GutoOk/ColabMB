@@ -16,6 +16,7 @@ export default function LoginPage() {
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const [termsOk, setTermsOk] = useState(false)
 
   useEffect(() => {
     const params = new URLSearchParams(`${window.location.search}&${window.location.hash.slice(1)}`)
@@ -44,10 +45,19 @@ export default function LoginPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) throw error
       } else if (mode === 'signup') {
-        const { error } = await supabase.auth.signUp({
+        if (!termsOk) throw new Error('Para criar a conta é preciso ler e aceitar os Termos de Uso e a Política de Privacidade.')
+        const { data, error } = await supabase.auth.signUp({
           email, password, options: { data: { display_name: name || email.split('@')[0] } },
         })
         if (error) throw error
+        // registra no servidor o aceite dado no cadastro (se a sessão já nasceu ativa);
+        // sem sessão (confirmação por e-mail), o TermsGate cobre no primeiro login
+        if (data.session) {
+          const { data: v } = await supabase.rpc('current_terms_version')
+          if (typeof v === 'string' && v) {
+            await supabase.rpc('accept_terms', { p_version: v, p_user_agent: navigator.userAgent })
+          }
+        }
         setMsg('Conta criada. Se a confirmação por e-mail estiver ativa, verifique sua caixa de entrada.')
       } else {
         const { error } = await supabase.auth.signInWithOtp({
@@ -112,6 +122,15 @@ export default function LoginPage() {
               </p>
             </>
           )}
+          {mode === 'signup' && (
+            <label className="check-row" style={{ marginTop: 10 }}>
+              <input type="checkbox" checked={termsOk} onChange={e => setTermsOk(e.target.checked)} />
+              <span>
+                Li e concordo com os{' '}
+                <a href="/termos" target="_blank" rel="noreferrer">Termos de Uso e a Política de Privacidade</a>.
+              </span>
+            </label>
+          )}
           {err && <div className="error-box">{err}</div>}
           {msg && <div className="success-box">{msg}</div>}
           <div style={{ marginTop: 14 }}>
@@ -125,6 +144,10 @@ export default function LoginPage() {
           {mode !== 'magic' && <button className="ghost small" onClick={() => setMode('magic')}>Entrar por link no e-mail</button>}
           {mode !== 'signup' && <button className="ghost small" onClick={() => setMode('signup')}>Criar conta</button>}
         </div>
+        <p className="muted small" style={{ marginTop: 14, textAlign: 'center' }}>
+          Ao entrar ou criar conta, você concorda com os{' '}
+          <a href="/termos" target="_blank" rel="noreferrer">Termos de Uso e a Política de Privacidade</a>.
+        </p>
       </div>
     </div>
   )

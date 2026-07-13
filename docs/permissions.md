@@ -1,6 +1,8 @@
 # Permissões e Visibilidade — ColabMB
 
-> Fonte de verdade para autorização. Toda verificação ocorre **no servidor** (API + RLS no banco). Esconder botões na interface nunca é suficiente.
+> **Tipo:** regra normativa de autorização. Toda verificação ocorre no servidor
+> (RLS/RPCs no Supabase). Esconder botões nunca é suficiente. A cobertura atual deve
+> ser confirmada no schema e em [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md).
 
 ## 1. Princípios
 
@@ -14,7 +16,8 @@
 
 Avaliada nesta ordem; a primeira regra que **nega** encerra a avaliação:
 
-1. **Políticas gerais da plataforma Mensa** (conta ativa "@mensa"; conta suspensa não age).
+1. **Políticas gerais da plataforma Mensa** (conta autorizada e ativa; Gmail só
+   durante a exceção temporária; conta suspensa não age).
 2. **Visibilidade e permissões do projeto** (contrato de colaboração).
 3. **Regras do documento** (podem restringir o projeto).
 4. **Permissões do usuário** (papel + concessões individuais).
@@ -156,4 +159,4 @@ Prazos do contrato (fim de sugestões, prazo de comentários) fecham as capacida
   soft delete. Ver [attachments-links.md](attachments-links.md).
 - **TEMPORÁRIO (gmail)**: o cadastro/login aceita `@gmail.com` enquanto os
   interruptores globais estiverem ligados — permissão de teste a ser removida
-  (procedimento em `PLANO-IMPLANTACAO.md`).
+  (procedimento em [admin-and-moderation.md](admin-and-moderation.md)).

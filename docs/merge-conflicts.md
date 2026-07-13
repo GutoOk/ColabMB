@@ -1,6 +1,7 @@
 # Mesclagem e Conflitos — ColabMB
 
-> Regra de ouro: **mudanças não conflitantes → integração automática possível; mudanças conflitantes → decisão humana obrigatória.** Nenhum conflito é resolvido silenciosamente.
+> **Tipo:** regra normativa. O fluxo principal existe; cenários estruturais avançados
+> devem ser confirmados no código antes de alteração.
 
 ## 1. Definição de conflito
 

@@ -1,6 +1,9 @@
 # Modelo de Dados — ColabMB (PostgreSQL)
 
-> Schema físico completo, desenhado para o produto final (regra de ouro: nenhuma fase pode exigir refazer o banco). Convenções: chaves primárias `id uuid default gen_random_uuid()`; `created_at/updated_at timestamptz`; soft delete via colunas de estado (nunca DELETE físico no fluxo normal); enums como tipos PostgreSQL; **RLS ativa em todas as tabelas de conteúdo**.
+> **Tipo:** modelo conceitual original com adendos implementados. Não é catálogo
+> físico confiável: `users`/`member_profiles`, por exemplo, viraram
+> `auth.users`/`profiles`. Para SQL use migrations e
+> [ai/DATABASE-MAP.md](ai/DATABASE-MAP.md); não crie tabela porque aparece aqui.
 
 O banco já nasce prevendo: projeto com múltiplos documentos; documento com múltiplas versões e múltiplas versões de trabalho; sugestão com múltiplas alterações e parcialmente integrada; comentário ligado a trecho mutável; bloco protegido; múltiplos revisores; conflito entre versões; decisão vinculada a sugestão ou trecho; referência entre documentos; visibilidade diferente por documento; auditoria completa.
 
@@ -380,3 +383,11 @@ Detalhes funcionais em [admin-and-moderation.md](admin-and-moderation.md) e
 - Funções: `can_manage_links(pid)` (dono/responsável), `delete_link_folder(f)`
   (links voltam à raiz), `delete_project_link(l)`, `restore_project_link(l)` (admin).
 - Itens com `deleted_at` só são visíveis quando `is_admin()`.
+
+### Termos de uso (migration 18)
+- `terms_acceptances (id, user_id, version, accepted_at, user_agent, unique(user_id, version))`
+  — registro imutável do aceite (prova de consentimento, LGPD art. 8º); INSERT só
+  via RPC `accept_terms(version, user_agent)`; leitura própria ou admin.
+- `system_settings.terms_version` — versão vigente; funções
+  `current_terms_version()` (anon+auth) e `has_accepted_terms()`.
+- Detalhes em [legal-terms.md](legal-terms.md).

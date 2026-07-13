@@ -18,7 +18,8 @@ export interface Project {
   name: string
   description: string
   objective: string
-  owner_id: string
+  owner_id: string | null
+  orphaned_at?: string | null
   visibility: ProjectVisibility
   status: ProjectStatus
   status_labels: Record<string, string>
@@ -309,6 +310,15 @@ export interface AdminActivityRow {
   created_at: string
 }
 
+export interface AdminPrivateData {
+  account: Record<string, any>
+  terms_acceptances: Record<string, any>[]
+  direct_messages: Record<string, any>[]
+  blocks: Record<string, any>[]
+  notifications: Record<string, any>[]
+  subscriptions: Record<string, any>[]
+}
+
 export interface SearchResult {
   kind: string
   id: string
@@ -317,4 +327,6 @@ export interface SearchResult {
   project_id: string
   document_id: string | null
   created_at: string
+  project_name?: string
+  rank?: number
 }

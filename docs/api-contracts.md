@@ -1,6 +1,9 @@
-# Contratos de API — ColabMB
+# Contratos lógicos de API — ColabMB
 
-> Contratos entre frontend, backend e banco. REST/JSON, autenticado por sessão OIDC "@mensa". **Toda autorização no servidor**; respostas de recursos privados inexistentes-para-o-usuário são `404`.
+> **Classificação:** especificação lógica original. O sistema real não expõe estas
+> rotas por um backend Node: o frontend usa Supabase queries e RPCs equivalentes.
+> Antes de implementar, procure o contrato efetivo em `web/src/lib/api.ts` e nas
+> migrations. Toda autorização continua no banco por RLS/RPC.
 
 ## Convenções
 

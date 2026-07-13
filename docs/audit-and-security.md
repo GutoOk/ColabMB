@@ -1,6 +1,8 @@
 # Auditoria e Segurança — ColabMB
 
-> Regras técnicas obrigatórias de segurança, privacidade, log e continuidade. Nenhuma tela é considerada segura sem validação contra este documento.
+> **Tipo:** baseline normativa de segurança. Alguns controles são metas ainda não
+> comprovadas; use migrations/advisors e [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md)
+> para avaliar a implementação real.
 
 ## 1. Regras técnicas obrigatórias (da especificação)
 
@@ -14,7 +16,8 @@
 
 ## 2. Autenticação e identidade
 
-- Login exclusivo por conta institucional **"@mensa"** (OIDC/OAuth com o provedor institucional; domínio verificado no servidor — nunca só no cliente).
+- Login por Supabase Auth com domínio Mensa verificado no servidor; Gmail é exceção
+  temporária de testes. OIDC institucional permanece evolução possível.
 - Sessões: tokens de curta duração + refresh; revogação no logout e na suspensão da conta.
 - Conta desligada/suspensa: sem login; histórico e autoria preservados.
 - E-mail nunca exposto a outros usuários (perfil expõe nome, MB, foto opcional, vínculos).

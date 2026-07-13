@@ -27,6 +27,29 @@ function decodeEntities(s: string): string {
     .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, " ");
 }
 
+async function readTextLimited(res: Response, maxBytes = 300_000): Promise<string> {
+  if (!res.body) return "";
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (total < maxBytes) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const remaining = maxBytes - total;
+    chunks.push(value.byteLength > remaining ? value.slice(0, remaining) : value);
+    total += Math.min(value.byteLength, remaining);
+    if (value.byteLength > remaining) { await reader.cancel(); break; }
+  }
+  return new TextDecoder("utf-8", { fatal: false }).decode(concat(chunks, total));
+}
+
+function concat(chunks: Uint8Array[], total: number): Uint8Array {
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { out.set(chunk, offset); offset += chunk.byteLength; }
+  return out;
+}
+
 function isPrivateIp(ip: string): boolean {
   const v = ip.toLowerCase().replace(/^\[|\]$/g, "");
   if (v.includes(":")) {
@@ -84,7 +107,8 @@ Deno.serve(async (req: Request) => {
       clearTimeout(timer);
     }
 
-    const ctype = res.headers.get("content-type") ?? "";
+    if (!res.ok) throw new Error(`Fonte respondeu HTTP ${res.status}`);
+    const ctype = res.headers.get("content-type")?.toLowerCase() ?? "";
     if (ctype.startsWith("image/")) {
       return new Response(JSON.stringify({ kind: "image", image: target.toString() }), {
         headers: { ...CORS, "Content-Type": "application/json" },
@@ -96,7 +120,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    const html = (await res.text()).slice(0, 300_000);
+    const html = await readTextLimited(res);
     const meta = (prop: string) => pick(html, [
       new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]+content=["']([^"']*)["']`, "i"),
       new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${prop}["']`, "i"),

@@ -780,3 +780,20 @@ label.row { text-transform: none; letter-spacing: 0; font-size: .88rem; }
   .attach-layout { flex-direction: column; }
   .attach-side { width: 100%; position: static; }
 }
+
+/* ===== Termos de Uso (página /termos e trava de aceite) ===== */
+.terms-page { min-height: 100vh; background: var(--paper); overflow-y: auto; padding: 0 14px; }
+.terms-body h2 { margin: 18px 0 6px; font-size: 1.15rem; }
+.terms-body h3 { margin: 14px 0 4px; font-size: .95rem; }
+.terms-body p { margin: 4px 0; font-size: .88rem; line-height: 1.55; }
+.terms-summary { margin: 8px 0; padding-left: 18px; }
+.terms-summary li { font-size: .88rem; line-height: 1.5; margin: 6px 0; }
+.terms-gate {
+  position: fixed; inset: 0; z-index: 100; background: var(--paper);
+  display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 14px;
+}
+.terms-gate-card { max-width: 640px; width: 100%; }
+.terms-scroll {
+  max-height: 320px; overflow-y: auto; border: 1px solid var(--hairline-strong);
+  border-radius: 8px; padding: 4px 14px; margin-top: 8px; background: var(--surface);
+}

@@ -1,11 +1,16 @@
 # Plano de Implementação — ColabMB
 
+> **Classificação:** roadmap histórico de longo prazo, não rastreador da tarefa atual
+> nem retrato confiável do que falta. Estado atual: [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md).
+> Para continuar trabalho entre IAs, use [ai/CURRENT.md](ai/CURRENT.md). Itens aqui
+> descrevem direção do produto e podem incluir capacidades ainda não implementadas.
+
 > Divisão por **dependência técnica**, não por versão reduzida do produto. Construir em partes não significa construir algo menor: cada bloco implementa módulos do sistema já desenhado como completo. Nenhum bloco pode exigir refazer o banco ou substituir o editor.
 
-## 0. Pré-código (este repositório, agora)
+## 0. Pré-código (registro histórico)
 
-1. ✅ Consolidar a especificação final em `docs/` (estes 19 documentos).
-2. Resolver pendências bloqueantes de [decisions.md](decisions.md): **P-001** (provedor de identidade) e **P-010** (hospedagem) antes do provisionamento; demais podem correr em paralelo.
+1. ✅ Consolidar a especificação e os documentos temáticos em `docs/`.
+2. ✅ P-001 (identidade) e P-010 (hospedagem) foram resolvidas em 2026-07-03.
 3. Criar wireframes de todas as telas principais ([ux-flows.md](ux-flows.md)).
 4. Criar backlog técnico por módulo (issues derivadas deste plano).
 
@@ -13,7 +18,8 @@
 
 **Entrega:** base de acesso e governança pronta; ainda sem editor completo.
 
-- Autenticação OIDC "@mensa" (conector conforme P-001; interface OIDC desde já) e perfis (`users`, `member_profiles`).
+- Autenticação Supabase por e-mail/Google com domínio Mensa e perfis (`auth.users`,
+  `profiles`); OIDC institucional permanece evolução opcional.
 - Grupos, SIGs, diretorias, comissões (`groups`, `group_members`).
 - Projetos, visibilidade, papéis, permissões, contrato de colaboração, guia (`projects`, `project_settings`, `project_members`, `project_roles`, `project_guides`, `project_shares`).
 - **Banco de dados final completo** ([data-model.md](data-model.md) — todas as tabelas, mesmo as usadas só em blocos futuros) + **RLS e funções de autorização** + auditoria (`audit_logs`) + outbox.
@@ -76,9 +82,10 @@
 
 **Gate:** duas pessoas editam sem perda; queda de conexão não perde conteúdo; histórico/sessões coerentes com edição simultânea.
 
-## Forma de trabalhar com agentes
+## Forma histórica de dividir módulos
 
-Nunca pedidos amplos ("crie o sistema completo"). Cada agente recebe **módulo fechado** com: objetivo; contexto obrigatório (ler os docs relevantes); escopo (tabelas/políticas, APIs, interface, notificações, testes); fora de escopo explícito; critérios de aceite. Modelo de tarefa:
+O protocolo operacional vigente está em [ai/README.md](ai/README.md). O modelo abaixo
+permanece como exemplo de decomposição por módulo, não como instrução de sessão:
 
 ```
 Objetivo: Implementar comentários, anotações, destaques, tarefas e decisões.

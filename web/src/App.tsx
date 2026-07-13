@@ -16,17 +16,26 @@ import MessagesPage from './pages/MessagesPage'
 import ProfilePage from './pages/ProfilePage'
 import AdminPage from './pages/AdminPage'
 import PublicVersionPage from './pages/PublicVersionPage'
+import TermsPage from './pages/TermsPage'
+import TermsGate from './components/TermsGate'
 import { useLocation } from 'react-router-dom'
 
 export default function App() {
   const { session, loading } = useAuth()
   const location = useLocation()
 
-  // Página pública externa: acessível sem login, isolada do restante
+  // Páginas públicas: acessíveis sem login, isoladas do restante
   if (location.pathname.startsWith('/publicado/')) {
     return (
       <Routes>
         <Route path="/publicado/:slug" element={<PublicVersionPage />} />
+      </Routes>
+    )
+  }
+  if (location.pathname === '/termos') {
+    return (
+      <Routes>
+        <Route path="/termos" element={<TermsPage />} />
       </Routes>
     )
   }
@@ -35,6 +44,7 @@ export default function App() {
   if (!session) return <LoginPage />
 
   return (
+    <TermsGate>
     <Layout>
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -55,5 +65,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
+    </TermsGate>
   )
 }

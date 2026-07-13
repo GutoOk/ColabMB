@@ -1,6 +1,8 @@
 # Modelo de Domínio — ColabMB
 
-> Define as entidades conceituais, seus relacionamentos e invariantes. O mapeamento físico está em [data-model.md](data-model.md).
+> **Tipo:** modelo conceitual normativo. Define entidades/invariantes desejadas, não
+> prova que toda entidade tenha UI ou tabela atual. Estado: [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md);
+> banco real: [ai/DATABASE-MAP.md](ai/DATABASE-MAP.md).
 
 ## 1. Visão geral
 
@@ -34,7 +36,8 @@ Tarefa / Decisão / Anotação / Destaque ──vinculados a── trecho, suges
 ### Usuário (`User`)
 Conta autenticada via provedor institucional "@mensa".
 - **Atributos:** id, e-mail institucional (não exibido publicamente), status da conta (ativo, suspenso, desligado), preferências de notificação.
-- **Invariantes:** só contas "@mensa" existem; nenhuma ação é anônima; desligamento não apaga histórico de contribuições.
+- **Invariantes:** contas normais são "@mensa" (com exceção Gmail temporária de
+  testes); nenhuma ação é anônima; desligamento não apaga histórico de contribuições.
 
 ### Perfil Mensa (`MemberProfile`)
 Identidade exibida do usuário.

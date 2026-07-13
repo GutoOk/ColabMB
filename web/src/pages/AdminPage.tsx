@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import {
   adminListUsers, adminSetUserBanned, adminSetGmailAccess, adminSetSetting,
-  adminStats, adminUserActivity,
+  adminStats, adminUserActivity, adminUserPrivateData,
 } from '../lib/api'
-import type { AdminUser, AdminActivityRow } from '../lib/types'
+import type { AdminUser, AdminActivityRow, AdminPrivateData } from '../lib/types'
 import { fmtDateTime, fmtSmart } from '../lib/labels'
 import Avatar from '../components/Avatar'
 
@@ -24,6 +24,8 @@ export default function AdminPage() {
   const [err, setErr] = useState('')
   const [activityOf, setActivityOf] = useState<AdminUser | null>(null)
   const [activity, setActivity] = useState<AdminActivityRow[]>([])
+  const [privateOf, setPrivateOf] = useState<AdminUser | null>(null)
+  const [privateData, setPrivateData] = useState<AdminPrivateData | null>(null)
   const [showDeleted, setShowDeleted] = useState(adminShowDeleted())
 
   async function loadAll() {
@@ -71,6 +73,12 @@ export default function AdminPage() {
   async function openActivity(u: AdminUser) {
     setActivityOf(u); setActivity([])
     try { setActivity(await adminUserActivity(u.id, 200) ?? []) } catch (e: any) { alert(e.message) }
+  }
+
+  async function openPrivateData(u: AdminUser) {
+    if (!confirm(`Consultar dados privados de ${u.display_name}?\n\nA consulta inclui mensagens privadas, bloqueios, notificações e aceites e ficará registrada na auditoria.`)) return
+    setPrivateOf(u); setPrivateData(null)
+    try { setPrivateData(await adminUserPrivateData(u.id)) } catch (e: any) { setPrivateOf(null); alert(e.message) }
   }
 
   function toggleShowDeleted(v: boolean) {
@@ -152,6 +160,7 @@ export default function AdminPage() {
               </span>
               <span className="row" style={{ gap: 4, flexShrink: 0 }}>
                 <button className="small" onClick={() => openActivity(u)} title="Ver tudo que esta pessoa fez no sistema">Atividades</button>
+                <button className="small" onClick={() => openPrivateData(u)} title="Consulta sensível e auditada: conta, mensagens, bloqueios, notificações e aceites">Dados privados</button>
                 {u.banned_flag || u.banned_effective
                   ? <button className="small" disabled={busy || (!u.banned_flag && u.is_gmail && !gmailAccess)}
                       title={!u.banned_flag && u.is_gmail && !gmailAccess ? 'Bloqueada pelo desligamento geral do @gmail acima' : 'Permitir que volte a entrar'}
@@ -191,6 +200,39 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+
+      {privateOf && (
+        <div className="modal-scrim" onClick={() => setPrivateOf(null)}>
+          <div className="modal card" onClick={e => e.stopPropagation()} style={{ maxWidth: 820, maxHeight: '84vh', overflow: 'auto' }}>
+            <div className="row between">
+              <h3>Dados privados de {privateOf.display_name}</h3>
+              <button className="quiet" onClick={() => setPrivateOf(null)}>Fechar</button>
+            </div>
+            <div className="warning-box">Consulta restrita ao administrador geral e registrada na auditoria. Use somente para administração, segurança, suporte, apuração ou obrigação legal.</div>
+            {!privateData && <p className="muted">Carregando…</p>}
+            {privateData && (
+              <div className="admin-private-data">
+                <PrivateSection title="Conta e perfil" value={privateData.account} />
+                <PrivateSection title="Aceites dos Termos" value={privateData.terms_acceptances} />
+                <PrivateSection title="Mensagens privadas (até 200)" value={privateData.direct_messages} />
+                <PrivateSection title="Bloqueios" value={privateData.blocks} />
+                <PrivateSection title="Notificações (até 200)" value={privateData.notifications} />
+                <PrivateSection title="Assinaturas" value={privateData.subscriptions} />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
+  )
+}
+
+function PrivateSection({ title, value }: { title: string; value: unknown }) {
+  const count = Array.isArray(value) ? value.length : undefined
+  return (
+    <details className="card" style={{ margin: '10px 0', padding: 12 }}>
+      <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{title}{count !== undefined ? ` (${count})` : ''}</summary>
+      <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontSize: '.78rem' }}>{JSON.stringify(value, null, 2)}</pre>
+    </details>
   )
 }

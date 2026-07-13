@@ -1,6 +1,7 @@
 # Regras de Fluxo de Trabalho — ColabMB
 
-> Define estados, transições, prazos, aprovações, congelamento, arquivamento e publicação. Complementa [project-contract.md](project-contract.md) (onde as regras são configuradas) e [permissions.md](permissions.md) (como são aplicadas).
+> **Tipo:** regra normativa de fluxo. Nem toda automação descrita está completa;
+> consulte [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md).
 
 ## 1. Estados do projeto
 

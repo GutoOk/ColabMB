@@ -1,6 +1,7 @@
 # Fluxos de UX — ColabMB
 
-> Telas principais, navegação e fluxos ponta a ponta. Princípio 7 do produto: **eficiência acima de estética decorativa** — bonita, mas prioritariamente rápida, limpa e funcional para leitura, revisão e decisão. Linguagem sem jargão técnico (nunca "branch", "fork", "PR", "merge" na interface).
+> **Tipo:** UX alvo e linguagem normativa. A interface atual diverge em alguns fluxos;
+> confirme rotas/componentes em [ai/SYSTEM-MAP.md](ai/SYSTEM-MAP.md).
 
 ## 1. Navegação global
 

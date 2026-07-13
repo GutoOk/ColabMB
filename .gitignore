@@ -3,4 +3,6 @@ dist/
 .env.local
 web/.env
 *.log
+*.tsbuildinfo
 .supabase/
+supabase/.temp/

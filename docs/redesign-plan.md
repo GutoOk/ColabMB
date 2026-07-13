@@ -1,5 +1,8 @@
 # Plano de Redesign e Conclusão — ColabMB v0.2
 
+> **Classificação:** registro histórico do ciclo v0.2–v0.4. Não é tarefa ativa.
+> Estado operacional atual: [ai/CURRENT.md](ai/CURRENT.md).
+
 > Prompt de execução, em fases e etapas, para elevar o sistema a ferramenta profissional de trabalho em texto: **clean ao extremo, focado no texto, poderoso e dinâmico** — capaz de servir de um bilhete a um livro colaborativo. Público-alvo: pessoas técnicas e capacitadas; é ferramenta de trabalho, não vitrine.
 
 ## Princípios do redesign

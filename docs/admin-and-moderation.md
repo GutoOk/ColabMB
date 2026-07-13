@@ -1,7 +1,7 @@
 # Administração Geral e Moderação entre Usuários
 
 > Implementado em 2026-07-12 (migrations 15 e 16). Fontes de verdade complementares:
-> [permissions.md](permissions.md), [data-model.md](data-model.md), `PLANO-IMPLANTACAO.md` (raiz).
+> [permissions.md](permissions.md) e [data-model.md](data-model.md).
 
 ## 1. Administrador geral do sistema
 
@@ -56,8 +56,15 @@ Todas as RPCs administrativas validam `is_admin()` na primeira linha e registram
     tem bloqueio individual.
   - **Novos cadastros @gmail permitidos** (`gmail_signup_enabled`): fecha só a porta
     de entrada de contas novas.
-- Passo a passo completo de remoção definitiva: seção "Como remover o acesso
-  @gmail.com" em `PLANO-IMPLANTACAO.md`.
+### Como encerrar o acesso temporário Gmail
+
+1. Na página `/admin`, desative novos cadastros e o acesso das contas Gmail. Isso
+   impede login sem apagar conteúdo já criado.
+2. Crie uma **nova migration** que remova o ramo Gmail de
+   `enforce_mensa_domain()`. Nunca edite a migration 15 já aplicada.
+3. Em `web/src/auth/LoginPage.tsx`, desative/remova somente os blocos marcados
+   `TEMPORÁRIO (gmail)` e restaure o filtro de domínio do Google.
+4. Valide cadastro Mensa, recusa de novo Gmail e bloqueio de login de Gmail antigo.
 
 ## 3. Bloqueio entre usuários (pessoa a pessoa)
 

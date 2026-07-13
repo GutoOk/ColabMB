@@ -93,7 +93,16 @@ export async function nodeContentRevs(documentId: string): Promise<Map<string, n
 
 // ===== Busca =====
 export async function searchAll(q: string): Promise<SearchResult[]> {
-  return rpc<SearchResult[]>('search_all', { q })
+  try {
+    return await rpc<SearchResult[]>('search_all_v2', {
+      q, p_kind: null, p_project: null, p_from: null, p_to: null,
+      p_before: null, p_limit: 100,
+    })
+  } catch (error: any) {
+    // Compatibilidade durante a janela entre deploy do frontend e aplicação da migration.
+    if (!String(error?.message).includes('search_all_v2')) throw error
+    return rpc<SearchResult[]>('search_all', { q })
+  }
 }
 
 // ===== Reações =====
@@ -161,6 +170,10 @@ export async function adminSetSetting(key: string, value: any) {
 
 export async function adminUserActivity(userId: string | null, limit = 200) {
   return rpc<import('./types').AdminActivityRow[]>('admin_user_activity', { p_user: userId, p_limit: limit })
+}
+
+export async function adminUserPrivateData(userId: string) {
+  return rpc<import('./types').AdminPrivateData>('admin_user_private_data', { p_user: userId })
 }
 
 export async function adminStats(): Promise<Record<string, any>> {

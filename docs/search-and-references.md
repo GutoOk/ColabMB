@@ -1,6 +1,7 @@
 # Busca e Referências — ColabMB
 
-> Busca geral com respeito absoluto a permissões, e referências clicáveis entre documentos e trechos.
+> **Tipo:** alvo normativo. Busca ampliada existe localmente; referências avançadas devem
+> ser confirmados em [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md) e no código.
 
 ## 1. Escopo da busca
 
@@ -39,12 +40,15 @@ Implicações técnicas:
 - Clique leva ao contexto exato (bloco/thread/sugestão).
 - Ordenação: relevância (padrão) | mais recente.
 
-## 4. Implementação (resumo)
+## 4. Implementação atual e evolução
 
-- PostgreSQL **full-text search** (`tsvector` com dicionário `portuguese`) + `pg_trgm` para nomes/títulos parciais.
-- Tabela de índice `search_index` (entidade, id, projeto, documento, texto normalizado, tsv, metadados de filtro), atualizada por triggers/jobs a partir das entidades-fonte.
-- `search_index` protegida pelas mesmas funções de autorização das entidades-fonte (RLS).
-- Conteúdo de documento indexado a partir da árvore de blocos (texto plano por bloco), permitindo apontar o resultado para o bloco exato.
+- PostgreSQL **full-text search** (`tsvector`, português e `unaccent`) consulta as
+  tabelas-fonte sob RLS, com ranking e deduplicação.
+- `search_all_v2` cobre projetos, documentos/blocos, sugestões, comentários, decisões,
+  tarefas e anexos e aceita filtros de tipo, projeto, período, cursor e limite.
+- A UI oferece tipo, projeto, intervalo de data e ordem por relevância/tempo.
+- Índice unificado `search_index`, autor/status, destaque de termo e navegação ao bloco
+  exato continuam como evolução futura; não estão implementados hoje.
 
 ## 5. Referências entre documentos
 

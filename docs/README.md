@@ -1,39 +1,86 @@
-# docs/ — Fonte de Verdade do ColabMB (Mensa Colabora)
+# Catálogo da documentação do ColabMB
 
-Documentação técnica completa, criada antes de qualquer código. **Nenhum agente pode alterar regras centrais sem atualizar o documento correspondente aqui.**
+Não leia esta pasta em sequência. Ela contém requisitos, desenho futuro, descrição
+técnica, histórico e memória de execução — categorias que não são intercambiáveis.
 
-## Ordem de leitura sugerida
+## Entrada rápida
 
-| # | Documento | Conteúdo |
-|---|---|---|
-| 1 | [product-specification.md](product-specification.md) | Especificação funcional consolidada (conceito, princípios, fluxos, critérios de sucesso) |
-| 2 | [non-goals.md](non-goals.md) | O que o sistema deliberadamente não faz |
-| 3 | [domain-model.md](domain-model.md) | Entidades, relacionamentos e invariantes |
-| 4 | [permissions.md](permissions.md) | Visibilidade, papéis, capacidades, precedência, RLS |
-| 5 | [project-contract.md](project-contract.md) | Contrato de Colaboração do Projeto + Guia do Projeto |
-| 6 | [document-engine.md](document-engine.md) | Árvore de blocos, ids permanentes, âncoras, proteções, anexos |
-| 7 | [editor-versioning.md](editor-versioning.md) | Operações, sessões, revisões, snapshots, publicação, restauração, versões de trabalho |
-| 8 | [collaboration-engine.md](collaboration-engine.md) | Sugestões, comentários, tarefas, decisões, reações, seguidores |
-| 9 | [merge-conflicts.md](merge-conflicts.md) | Detecção e resolução de conflitos; atualização de sugestões antigas |
-| 10 | [workflow-rules.md](workflow-rules.md) | Estados, prazos, aprovações, congelamento, arquivamento, publicação |
-| 11 | [notifications.md](notifications.md) | Assinaturas, eventos, agrupamento, privacidade |
-| 12 | [search-and-references.md](search-and-references.md) | Busca com permissões; referências entre documentos |
-| 13 | [audit-and-security.md](audit-and-security.md) | Regras de segurança, auditoria, privacidade, continuidade |
-| 14 | [ux-flows.md](ux-flows.md) | Telas, navegação, fluxos ponta a ponta, responsividade, acessibilidade |
-| 15 | [technical-architecture.md](technical-architecture.md) | Stack, módulos, fluxos técnicos, restrições |
-| 16 | [data-model.md](data-model.md) | Schema PostgreSQL completo + estratégia de RLS |
-| 17 | [api-contracts.md](api-contracts.md) | Contratos REST/WS entre frontend, backend e banco |
-| 18 | [decisions.md](decisions.md) | Decisões firmadas, adotadas e **pendências abertas** |
-| 19 | [implementation-plan.md](implementation-plan.md) | Blocos 1–7, papéis de agente, testes, sequência prática |
-| 20 | [admin-and-moderation.md](admin-and-moderation.md) | Administrador geral (/admin), acesso temporário @gmail, ban de login, bloqueio entre usuários |
-| 21 | [attachments-links.md](attachments-links.md) | Aba Anexos do projeto: links em pastas (árvore), miniaturas, soft delete |
+- Retomar tarefa: [ai/CURRENT.md](ai/CURRENT.md)
+- Localizar código: [ai/SYSTEM-MAP.md](ai/SYSTEM-MAP.md)
+- Saber o que existe: [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md)
+- Entender banco real: [ai/DATABASE-MAP.md](ai/DATABASE-MAP.md)
+- Confirmar decisão/pendência: [decisions.md](decisions.md)
 
-> Trabalho em andamento mais recente: ver `PLANO-IMPLANTACAO.md` na **raiz** do
-> repositório (checklist com o que já foi aplicado e o que falta).
+## Autoridade por pergunta
 
-## Regras do repositório de documentação
+| Pergunta | Fonte |
+|---|---|
+| O que o usuário pediu agora? | conversa + arquivo da tarefa |
+| Qual comportamento o produto deve ter? | documentos normativos + decisões |
+| O que já funciona? | código/migrations + `ai/PROJECT-STATE.md` |
+| O que está sendo executado? | `ai/CURRENT.md` + tarefa |
+| Qual é o schema real? | migrations + `ai/DATABASE-MAP.md` |
+| O que é futuro? | roadmaps e seções explicitamente planejadas |
 
-- Construção **direta rumo ao produto final** — sem MVP simplificado, piloto ou arquitetura temporária.
-- Nenhuma fase pode exigir refazer o banco: o schema completo nasce no Bloco 1.
-- Decisões realmente abertas ficam marcadas em [decisions.md](decisions.md) — não inventar respostas.
-- Não criar recursos fora da especificação.
+## Documentos normativos
+
+Alteração de regra central exige atualização correspondente.
+
+| Documento | Leia quando |
+|---|---|
+| [product-specification.md](product-specification.md) | escopo e princípios funcionais globais |
+| [non-goals.md](non-goals.md) | avaliar se algo deve existir |
+| [permissions.md](permissions.md) | visibilidade, papéis, precedência e segurança |
+| [project-contract.md](project-contract.md) | regras configuráveis de projeto |
+| [workflow-rules.md](workflow-rules.md) | estados, prazos, aprovação e publicação |
+| [legal-terms.md](legal-terms.md) | termos, privacidade e aceite versionado |
+
+## Desenho de domínio e comportamento
+
+Estes documentos incluem alvo de produto. Não prove implementação por eles.
+
+| Documento | Leia quando |
+|---|---|
+| [domain-model.md](domain-model.md) | entidades e invariantes conceituais |
+| [document-engine.md](document-engine.md) | blocos, âncoras, proteção, anexos e exportação |
+| [editor-versioning.md](editor-versioning.md) | revisões, snapshots, publicação e restauração |
+| [collaboration-engine.md](collaboration-engine.md) | sugestões, comentários, tarefas, decisões e reações |
+| [merge-conflicts.md](merge-conflicts.md) | integração, conflitos e atualização de sugestões |
+| [notifications.md](notifications.md) | eventos, agrupamento e privacidade |
+| [search-and-references.md](search-and-references.md) | busca e referências entre documentos |
+| [audit-and-security.md](audit-and-security.md) | segurança, auditoria, privacidade e continuidade |
+| [ux-flows.md](ux-flows.md) | fluxos/telas alvo e linguagem da interface |
+
+## Técnica e contratos
+
+| Documento | Natureza |
+|---|---|
+| [technical-architecture.md](technical-architecture.md) | arquitetura Supabase atual + evolução planejada |
+| [data-model.md](data-model.md) | modelo conceitual misto; migrations vencem no SQL real |
+| [api-contracts.md](api-contracts.md) | contratos lógicos; implementação efetiva usa queries/RPCs |
+
+## Recursos acrescentados
+
+| Documento | Conteúdo |
+|---|---|
+| [admin-and-moderation.md](admin-and-moderation.md) | admin, Gmail temporário, bans e bloqueio bilateral |
+| [attachments-links.md](attachments-links.md) | anexos por links, pastas e soft delete |
+
+## Decisão, roadmap e histórico
+
+| Documento | Natureza |
+|---|---|
+| [decisions.md](decisions.md) | decisões vigentes e perguntas abertas |
+| [implementation-plan.md](implementation-plan.md) | roadmap histórico de longo prazo; não é tarefa ativa |
+| [redesign-plan.md](redesign-plan.md) | registro histórico do redesign v0.2–v0.4 |
+| [archive/release-history.md](archive/release-history.md) | marcos implementados e migrations associadas |
+
+## Regras de manutenção
+
+- Requisito e estado implementado são atualizados separadamente.
+- Não crie documento novo se uma seção curta em documento existente resolver.
+- Não copie contexto entre arquivos; use links e uma autoridade clara.
+- Decisão aberta não é preenchida por suposição.
+- Roadmap nunca recebe checkpoint de sessão; tarefas vivem em `ai/tasks/`.
+- Documentação grande deve ter cabeçalho que indique se é normativa, descritiva,
+  implementação atual ou histórica.

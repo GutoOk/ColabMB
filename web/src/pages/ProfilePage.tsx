@@ -138,6 +138,10 @@ export default function ProfilePage() {
         ))}
       </div>
 
+      <p className="muted small" style={{ marginTop: 12 }}>
+        <a href="/termos" target="_blank" rel="noreferrer">Termos de Uso e Política de Privacidade</a>
+      </p>
+
       {editSrc && (
         <PhotoEditor src={editSrc} onSave={savePhoto}
           onCancel={() => { URL.revokeObjectURL(editSrc); setEditSrc(null) }} />

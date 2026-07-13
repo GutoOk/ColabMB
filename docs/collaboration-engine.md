@@ -1,6 +1,13 @@
 # Motor de Colaboração — ColabMB
 
-> Define comentários, perguntas, anotações, destaques, tarefas, decisões, reações, menções, seguidores e o ciclo de vida das sugestões (conjuntos de alterações).
+> **Tipo:** desenho normativo de colaboração. O schema prevê mais variações que a UI
+> atual; estado real em [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md).
+
+> **Decisão de 2026-07-13:** Yjs/CRDT foi adiado. A edição atual usa revisões e RPCs
+> como fonte de verdade; CRDT só deve entrar após desenho isolado para persistência de
+> updates, compactação, autorização de sala, reconexão e reconciliação com auditoria,
+> sugestões, snapshots e publicação. Presença/cursores sem edição CRDT podem ser
+> avaliados separadamente quando houver necessidade observada.
 
 ## 1. Sugestões (Conjuntos de Alterações)
 

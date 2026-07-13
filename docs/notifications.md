@@ -1,6 +1,7 @@
 # Notificações — ColabMB
 
-> Regras de assinatura, eventos, agrupamento, entrega e privacidade. Princípio: **útil sem ser ruidoso; nunca vazar conteúdo restrito.**
+> **Tipo:** alvo normativo. A central no app existe; e-mail, digest e fan-out geral
+> permanecem parciais/planejados. Estado: [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md).
 
 ## 1. Assinaturas (o que gera notificação para quem)
 
@@ -69,7 +70,7 @@ Obrigatório para evitar excesso. Regras:
 - Clique leva ao contexto exato (deep link: documento + bloco + thread/sugestão).
 - Notificação sobre item removido/obsoleto degrada graciosamente (mensagem "este item não está mais disponível").
 
-## 7. Implementação (resumo)
+## 7. Implementação alvo (resumo)
 
 - Eventos de domínio publicados pela API → fila de fan-out → resolução de destinatários (assinaturas × permissões) → gravação em `notifications` → entrega (realtime no app; e-mail imediato ou digest agendado).
 - Idempotência por `(evento, destinatário)`; digest gerado por job diário por fuso do usuário (padrão America/Sao_Paulo).

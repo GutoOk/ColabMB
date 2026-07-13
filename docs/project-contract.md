@@ -1,6 +1,7 @@
 # Contrato de Colaboração do Projeto — ColabMB
 
-> O Contrato de Colaboração é a configuração que responde à pergunta feita na criação do projeto: **"Como este projeto vai funcionar?"**. Não é um modelo reutilizável e não cria documento pronto — define apenas as regras daquele projeto, aplicadas automaticamente pelo sistema.
+> **Tipo:** contrato funcional normativo. Define o comportamento desejado; algumas
+> opções avançadas ainda são parciais. Confirme em [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md).
 
 ## 1. Natureza
 

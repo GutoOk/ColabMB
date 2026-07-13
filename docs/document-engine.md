@@ -1,6 +1,7 @@
 # Motor Documental — ColabMB
 
-> Define como documentos são estruturados, armazenados e manipulados. O documento é livre para o usuário, mas internamente é uma **árvore de blocos identificados** — nunca HTML solto ou texto corrido.
+> **Tipo:** desenho normativo do motor. O núcleo por blocos existe, mas tipos e
+> operações avançadas podem estar apenas planejados. Estado: [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md).
 
 ## 1. Requisitos que o motor precisa suportar desde o início
 

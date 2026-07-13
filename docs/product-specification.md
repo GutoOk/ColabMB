@@ -1,6 +1,8 @@
 # Especificação do Produto — ColabMB (Mensa Colabora)
 
 > **Status:** Fonte de verdade funcional. Qualquer mudança de escopo deve ser refletida aqui e em [decisions.md](decisions.md).
+> Este documento define o produto desejado; não comprova implementação. Consulte
+> [ai/PROJECT-STATE.md](ai/PROJECT-STATE.md) para o estado atual.
 
 ## 1. Conceito
 
@@ -32,7 +34,8 @@ Essa configuração é o **Contrato de Colaboração do Projeto** (ver [project-
 
 ## 3. Identidade e acesso
 
-- Acesso exclusivamente com conta institucional **"@mensa"**.
+- Regra permanente: acesso com conta institucional **"@mensa"**. Durante testes,
+  existe exceção temporária e administrável para `@gmail.com` (D-009/M15).
 - Identidade exibida pode conter: nome, MB (número de membro), foto opcional, grupo/SIG/área institucional quando aplicável.
 - O e-mail não precisa ficar visível para outros usuários.
 
